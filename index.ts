@@ -1,0 +1,17 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+import express, { Express } from "express";
+import cors from "cors";
+
+const app: Express = express();
+
+app.use(cors());
+app.use(express.json());
+
+const port = process.env.PORT;
+
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
