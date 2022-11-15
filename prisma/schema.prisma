@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -8,4 +5,22 @@ generator client {
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  userId    Int       @id @default(autoincrement())
+  email     String    @unique@db.VarChar(256)
+  password  String    @db.VarChar(256)
+  username  String    @unique @db.VarChar(256)
+  name      String    @db.VarChar(256)
+  isAdmin   Boolean  
+  songs     Song[] 
+}
+
+model Song {
+  songId      Int       @id @default(autoincrement())
+  judul       String    @db.VarChar(64)  
+  penyanyiId  Int    
+  penyanyi    User      @relation(fields: [penyanyiId], references: [userId])
+  audioPath   String    @db.VarChar(256)
 }
