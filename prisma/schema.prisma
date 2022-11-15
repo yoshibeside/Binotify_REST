@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -8,4 +5,43 @@ generator client {
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
+}
+
+model Album {
+  albumId         Int       @id @default(autoincrement()) @map("Album_id")
+  judul           String    @db.VarChar(64) @map("Judul")
+  penyanyi        String    @db.VarChar(128) @map("Penyanyi")
+  totalDuration   Int       @map("Total_duration")
+  imagePath       String    @db.VarChar(256) @map("Image_path")
+  tanggalTerbit   DateTime  @db.Date @map("Tanggal_terbit")
+  genre           String?   @db.VarChar(64) @map("Genre")
+  song            Song[]
+
+  @@map("album")
+}
+
+model Song {
+  songId          BigInt    @id @unique(map: "Song_id") @default(autoincrement()) @db.UnsignedBigInt @map("Song_id")
+  judul           String    @db.VarChar(64) @map("Judul")
+  penyanyi        String?   @db.VarChar(128) @map("Penyanyi")
+  tanggalTerbit   DateTime  @db.Date @map("Tanggal_terbit")
+  genre           String?   @db.VarChar(64) @map("Genre")
+  duration        Int       @map("Duration")
+  audioPath       String    @db.VarChar(256) @map("Audio_path")
+  imagePath       String?   @db.VarChar(256) @map("Image_path")
+  albumId         Int?      @map("Album_id")
+  album           Album?    @relation(fields: [albumId], references: [albumId], onDelete: NoAction, onUpdate: NoAction, map: "song_ibfk_1")
+
+  @@index([albumId], map: "Album_id")
+  @@map("song")
+}
+
+model User {
+  userId    BigInt  @id @unique(map: "User_id") @default(autoincrement()) @db.UnsignedBigInt @map("User_id")
+  email     String  @db.VarChar(256) @map("Email")
+  password  String  @db.VarChar(256) @map("Password")
+  username  String  @db.VarChar(256) @map("Username")
+  isAdmin   Boolean
+
+  @@map("user")
 }
