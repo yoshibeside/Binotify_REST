@@ -2,7 +2,8 @@ import Zod from "../lib/zod"
 import { Request, Response } from "express";
 import { PrismaClient } from "@prisma/client";
 import CryptoJS from "crypto-js";
-import JWTLib from "lib/jwt";
+import JWTLib from "../lib/jwt";
+import Err from "../types/errorMessage";
 
 
 
@@ -30,8 +31,7 @@ class Auth{
         const resultValid = Zod.validatingRegis(body)
         
         const { username, name, email, password } = body;
-        console.log(username)
-        if(!resultValid.success) throw new Error(resultValid.error.message)
+        if(!resultValid.success) throw new Err.BadRequestError(resultValid.error.message)
 
         const usernameExist = await this.prisma.user.findUnique ({
             where: {
@@ -39,7 +39,7 @@ class Auth{
             }
         })
         // if username has been used
-        if(usernameExist) throw new Error("username already exist")
+        if(usernameExist) throw new Err.UserExist()
         // username not been used create user in database
         const user = await this.prisma.user.create({
             data: {
@@ -67,10 +67,8 @@ class Auth{
           };
 
         const body: LoginBodyRequest = this._req.body;
-        // const resultValid = Zod.validatingLogin(body)
-        const {username, password} = body;
 
-        // if(!resultValid.success) throw new Error("Error")
+        const {username, password} = body;
 
         const validating = await this.prisma.user.findUnique({
             where: {
@@ -78,25 +76,19 @@ class Auth{
             }
         })
         
-        if(!validating) throw new Error("username not found")
+        if(!validating) throw new Err.LoginError()
         
         if(CryptoJS.SHA256(password).toString() !== validating.password) {
-            this._res.json({
-                isError: true,
-                message: "Login Failed",
-                data: validating.username
-            })
+            throw new Err.LoginError()
         }
         else {
-            const token = JWTLib.makeToken({ id: validating.id, username: validating.username })
+            const token = JWTLib.makeToken({ id: validating.userId, username: validating.username })
             this._res.json({
             isError: false,
             message: "Login Success",
             data: {token: token}
         })
         }
-
-        
     }
 
 }
