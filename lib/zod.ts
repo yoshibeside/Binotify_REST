@@ -10,4 +10,9 @@ const regisScheme = z.object({
   password: genericConstraintForString,
 });
 
-export default { regisScheme };
+const songScheme = z.object({
+  judul: z.string().min(1),
+  audiopath: z.string().min(1),
+});
+
+export default { regisScheme, songScheme };

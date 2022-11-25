@@ -5,6 +5,7 @@ dotenv.config();
 import express, { Express } from "express";
 import AuthRouter from "./route/user";
 import AdminRouter from "./route/admin";
+import UserRouter from "./route/song";
 import cors from "cors";
 import ErrorHandler from "./middleware/errorHandler";
 
@@ -15,6 +16,8 @@ app.use(express.json());
 
 app.use(AuthRouter);
 app.use("/admin", AdminRouter);
+app.use(UserRouter);
+
 app.use(ErrorHandler);
 
 const port = process.env.PORT;

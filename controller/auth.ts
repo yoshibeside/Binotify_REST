@@ -38,7 +38,7 @@ class Auth {
       },
     });
     // if username has been used
-    if (usernameExist)
+    if (usernameExist[0])
       throw new Err.BadRequestError("Username or Email has been taken");
     // username not been used create user in database
     const user = await this.prisma.user.create({
