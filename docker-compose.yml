@@ -1,0 +1,21 @@
+services:
+  binotify-rest:
+    build: .
+    ports:
+      - "3030:3030"
+    depends_on:
+      - binotify-rest-db
+
+    environment:
+      - PORT=3030
+      - DATABASE_URL=mysql://root:root@binotify-rest-db:3306/binotify
+
+  binotify-rest-db:
+    image: mysql:5.7
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./database:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=rest
