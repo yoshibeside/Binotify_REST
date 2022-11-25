@@ -1,22 +1,21 @@
 import { Request, Response, NextFunction } from "express";
-import JWTLib from "../lib/jwt";
-import { PrismaClient } from "@prisma/client";
 import Err from "../types/errorMessage";
+import prisma from "../service/prisma";
+import t from "../lib/changeToken";
 
 function authenticateMiddleware(Admin: boolean) {
   return async (req: Request, res: Response, next: NextFunction) => {
-    const { autohorization } = req.headers;
+    const token = t.translatedToken(req);
 
-    if (!autohorization) {
+    if (!token) {
       throw new Err.UnauthenticatedError();
     }
-    const token = JWTLib.verify(autohorization[0]!);
 
-    const prisma = new PrismaClient();
+    const prismaService = prisma.client;
 
-    const user = await prisma.user.findUnique({
+    const user = await prismaService.user.findUnique({
       where: {
-        userId: token.id,
+        userId: token.userid,
       },
     });
 

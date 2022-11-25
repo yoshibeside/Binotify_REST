@@ -75,13 +75,13 @@ class Auth {
       throw new Err.LoginError();
     } else {
       const token = JWTLib.makeToken({
-        id: validating.userId,
+        userid: validating.userId,
         username: validating.username,
       });
       this._res.json({
         isError: false,
         message: "Login Success",
-        data: { token: token },
+        data: { id: validating.userId, token: token },
       });
     }
   }
