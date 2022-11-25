@@ -1,12 +1,9 @@
-import {Router} from "express"
-import {AsyncMiddleware} from "../lib/asyncWrapper"
-import authenticateMiddleware from "../middleware/auth"
+import { Router } from "express";
+import { AsyncMiddleware } from "../lib/asyncWrapper";
+import authenticateMiddleware from "../middleware/auth";
 
-const AdminRouter = Router()
+const AdminRouter = Router();
 
-
-
-AdminRouter.use(AsyncMiddleware(authenticateMiddleware(true)))
-
+AdminRouter.use(AsyncMiddleware(authenticateMiddleware(true)));
 
 export default AdminRouter;

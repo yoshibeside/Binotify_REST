@@ -4,19 +4,18 @@ import { Router } from "express";
 
 const AuthRouter = Router();
 
-
 AuthRouter.post(
-    "/login",
-    AsyncRoute(async (req: any, res: any) => {
-        await new Auth(req, res).login();
-    })
+  "/login",
+  AsyncRoute(async (req: any, res: any) => {
+    await new Auth(req, res).login();
+  })
 );
 
 AuthRouter.post(
-    "/register",
-    AsyncRoute(async (req: any, res: any) => {
-        await new Auth(req, res).register();
-    })
-)
+  "/register",
+  AsyncRoute(async (req: any, res: any) => {
+    await new Auth(req, res).register();
+  })
+);
 
 export default AuthRouter;

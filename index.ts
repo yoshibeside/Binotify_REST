@@ -13,9 +13,9 @@ const app: Express = express();
 app.use(cors());
 app.use(express.json());
 
-app.use(AuthRouter)
-app.use("/admin", AdminRouter)
-app.use(ErrorHandler)
+app.use(AuthRouter);
+app.use("/admin", AdminRouter);
+app.use(ErrorHandler);
 
 const port = process.env.PORT;
 
