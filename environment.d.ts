@@ -2,7 +2,9 @@ declare global {
   namespace NodeJS {
     interface ProcessEnv {
       NODE_ENV: "development" | "production";
-      PORT: number;
+      PORT: string;
+      SUBSCRIPTION_SERVICE_URL: string;
+      SUBSCRIPTION_SERVICE_API_KEY: string;
     }
   }
 }
