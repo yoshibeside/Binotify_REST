@@ -75,7 +75,7 @@ class Song {
     this._res.json({
       isError: false,
       message: "Songs Returned",
-      data: result,
+      data: { songs: result },
     });
   }
 
@@ -115,7 +115,7 @@ class Song {
     this._res.json({
       isError: false,
       message: "Songs Updated",
-      data: check,
+      data: { song: check },
     });
   }
 
@@ -132,7 +132,7 @@ class Song {
     this._res.json({
       isError: false,
       message: "Song " + deleting.judul + " Deleted",
-      data: deleting,
+      data: { song: deleting },
     });
   }
 }
