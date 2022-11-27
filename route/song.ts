@@ -39,6 +39,6 @@ SongRouter.delete(
   })
 );
 
-UserRouter.use("/penyanyi", SongRouter);
+UserRouter.use(SongRouter);
 
 export default UserRouter;
