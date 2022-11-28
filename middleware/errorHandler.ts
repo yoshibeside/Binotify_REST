@@ -1,4 +1,5 @@
 import { ErrorRequestHandler, Request, Response, NextFunction } from "express";
+import { ZodError, ZodIssue } from "zod";
 
 const ErrorHandler: ErrorRequestHandler = (
   err: any,
@@ -9,7 +10,15 @@ const ErrorHandler: ErrorRequestHandler = (
   if (res.headersSent) {
     return next(err);
   }
-  if (err.httpCode) {
+  if (err instanceof ZodError) {
+    res.status(400).json({
+      message: err.errors
+        .map((err: ZodIssue) => {
+          return `${err.path} is ${err.message}`;
+        })
+        .join(", "),
+    });
+  } else if (err.httpCode) {
     res.status(err.httpCode).json({
       isError: true,
       message: err.message,

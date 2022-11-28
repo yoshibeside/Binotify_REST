@@ -7,21 +7,21 @@ const SubscriptionRouter = Router();
 SubscriptionRouter.get(
   "/",
   AsyncRoute(async (req: Request<{}, {}, any>, res: Response) => {
-    await new SubscriptionController(req, res).getSubscriptions();
+    await SubscriptionController.getSubscriptions(req, res);
   })
 );
 
 SubscriptionRouter.put(
   "/:creator_id/:subscriber_id/accept",
   AsyncRoute(async (req: Request<{}, {}, any>, res: Response) => {
-    await new SubscriptionController(req, res).acceptSubscription();
+    await SubscriptionController.acceptSubscription(req, res);
   })
 );
 
 SubscriptionRouter.put(
   "/:creator_id/:subscriber_id/reject",
   AsyncRoute(async (req: Request<{}, {}, any>, res: Response) => {
-    await new SubscriptionController(req, res).rejectSubscription();
+    await SubscriptionController.rejectSubscription(req, res);
   })
 );
 

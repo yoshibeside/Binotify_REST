@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { AsyncRoute } from "../lib/asyncWrapper";
-import Public from "../controller/public";
+import ArtistController from "../controller/artist";
 
 const PublicRouter = Router();
 
 PublicRouter.get(
   "/penyanyi",
   AsyncRoute(async (req: any, res: any) => {
-    await new Public(req, res).getPenyanyi();
+    await ArtistController.getPenyanyi(req, res);
   })
 );
 

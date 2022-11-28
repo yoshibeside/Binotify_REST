@@ -50,4 +50,4 @@ async function rejectSubscription(creator_id: number, subscriber_id: number) {
   return result[0];
 }
 
-export { getSubscriptions, acceptSubscription, rejectSubscription };
+export default { getSubscriptions, acceptSubscription, rejectSubscription };

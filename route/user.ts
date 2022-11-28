@@ -7,14 +7,14 @@ const AuthRouter = Router();
 AuthRouter.post(
   "/login",
   AsyncRoute(async (req: any, res: any) => {
-    await new Auth(req, res).login();
+    await Auth.login(req, res);
   })
 );
 
 AuthRouter.post(
   "/register",
   AsyncRoute(async (req: any, res: any) => {
-    await new Auth(req, res).register();
+    await Auth.register(req, res);
   })
 );
 

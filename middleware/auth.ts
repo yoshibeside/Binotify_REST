@@ -11,7 +11,7 @@ function authenticateMiddleware(Admin: boolean) {
       throw new Err.UnauthenticatedError();
     }
 
-    const prismaService = prisma.client;
+    const prismaService = prisma;
 
     const user = await prismaService.user.findUnique({
       where: {
@@ -23,7 +23,9 @@ function authenticateMiddleware(Admin: boolean) {
       throw new Err.PermissionDeniedError();
     }
 
-    res.locals = user!;
+    if (user) {
+      res.locals.user = user;
+    }
     next();
   };
 }

@@ -1,140 +1,109 @@
 import Zod from "../lib/zod";
 import { Request, Response } from "express";
-import { PrismaClient } from "@prisma/client";
 import Err from "../types/errorMessage";
-import Prisma from "../service/prisma";
-import { SongBodyRequest } from "../types/request";
-import t from "../lib/changeToken";
+import prisma from "../service/prisma";
+import { User } from "@prisma/client";
 
-class Song {
-  // Data type definition
-  _req: Request<{}, {}, any>;
-  _res: Response;
-  prisma: PrismaClient;
+async function createSong(
+  req: Request<{}, {}, any>,
+  res: Response
+): Promise<void> {
+  // check body
+  const { judul } = Zod.createSongSchema.parse(req.body);
 
-  constructor(req: Request<{}, {}, any>, res: Response) {
-    this._req = req;
-    this._res = res;
-    this.prisma = Prisma.client;
-  }
+  const user: User = res.locals.user;
 
-  async create(): Promise<void> {
-    const body: SongBodyRequest = this._req.body;
-    // check body
-    const resultValid = Zod.songScheme.safeParse(body);
-    if (!resultValid.success) {
-      const errMessage = JSON.parse(resultValid.error.message);
-      throw new Err.BadRequestError(
-        errMessage[0].path + " " + errMessage[0].message
-      );
-    }
-    // get token information
-    const token = t.translatedToken(this._req);
-    if (!token) {
-      throw new Err.UnauthenticatedError();
-    }
+  const audioPath = "stub"; //TODO: upload ke tempat lain gtw
 
-    const { judul, audiopath } = body;
-    // handle if
-    const songExist = await this.prisma.song.findMany({
-      where: {
-        judul,
-      },
-    });
-    if (songExist[0]) {
-      throw new Err.BadRequestError("Song with that title already exist");
-    }
+  const song = await prisma.song.create({
+    data: {
+      judul,
+      penyanyiId: user.userId,
+      audioPath,
+    },
+  });
 
-    await this.prisma.song.create({
-      data: {
-        judul,
-        penyanyiId: token.userid,
-        audioPath: audiopath,
-      },
-    });
-
-    this._res.json({
-      isError: false,
-      message: "Song Created",
-      data: { judul, audiopath },
-    });
-  }
-
-  async readMany(): Promise<void> {
-    const token = t.translatedToken(this._req);
-    if (!token) {
-      throw new Err.UnauthenticatedError();
-    }
-
-    const result = await this.prisma.song.findMany({
-      where: {
-        penyanyiId: token.userid,
-      },
-    });
-
-    this._res.json({
-      isError: false,
-      message: "Songs Returned",
-      data: { songs: result },
-    });
-  }
-
-  async update(songId: number): Promise<void> {
-    const body: SongBodyRequest = this._req.body;
-
-    if (!body.audiopath && !body.judul) {
-      throw new Err.BadRequestError("No value to update");
-    }
-    if (body.audiopath) {
-      await this.prisma.song.update({
-        where: {
-          songId: songId,
-        },
-        data: {
-          judul: body.judul,
-        },
-      });
-    }
-    if (body.judul) {
-      await this.prisma.song.update({
-        where: {
-          songId: songId,
-        },
-        data: {
-          audioPath: body.audiopath,
-        },
-      });
-    }
-
-    const check = await this.prisma.song.findUnique({
-      where: {
-        songId,
-      },
-    });
-
-    this._res.json({
-      isError: false,
-      message: "Songs Updated",
-      data: { song: check },
-    });
-  }
-
-  async delete(songId: number): Promise<void> {
-    const deleting = await this.prisma.song.delete({
-      where: {
-        songId,
-      },
-    });
-    if (!deleting) {
-      throw new Err.BadRequestError("Song not found");
-    }
-
-    this._res.json({
-      isError: false,
-      message: "Song " + deleting.judul + " Deleted",
-      data: { song: deleting },
-    });
-  }
+  res.json({
+    isError: false,
+    message: "Song Created",
+    data: song,
+  });
 }
 
-export default Song;
+async function readMany(_: Request<{}, {}, any>, res: Response): Promise<void> {
+  const user = res.locals.user;
+
+  const result = await prisma.song.findMany({
+    where: {
+      penyanyiId: user.userId,
+    },
+  });
+
+  res.json({
+    isError: false,
+    message: "Songs Returned",
+    data: { songs: result },
+  });
+}
+
+async function updateSong(req: Request<{}, {}, any>, res: Response) {
+  const { songId } = req.params as { songId: string };
+  const song = await prisma.song.findUnique({
+    where: {
+      songId: parseInt(songId),
+    },
+  });
+  if (!song) {
+    throw new Err.BadRequestError(`Song id with id ${songId} is not found`);
+  }
+
+  const { judul } = Zod.updateSongSchema.parse(req.body);
+  const audioPath = "stub"; // TODO: implement stub
+
+  const newSong = await prisma.song.update({
+    where: {
+      songId: parseInt(songId),
+    },
+    data: {
+      judul,
+      audioPath,
+    },
+  });
+
+  res.json({
+    isError: false,
+    message: "Songs updated",
+    data: newSong,
+  });
+}
+
+async function deleteSong(req: Request<{}, {}, any>, res: Response) {
+  const { songId } = req.params as { songId: string };
+  const song = await prisma.song.findUnique({
+    where: {
+      songId: parseInt(songId),
+    },
+  });
+  if (!song) {
+    throw new Err.BadRequestError(`Song with id ${songId} not found`);
+  }
+
+  const deletedSong = await prisma.song.delete({
+    where: {
+      songId: parseInt(songId),
+    },
+  });
+
+  res.json({
+    isError: false,
+    message: "Songs deleted",
+    data: deletedSong,
+  });
+}
+
+export default {
+  createSong,
+  updateSong,
+  readMany,
+  deleteSong,
+};

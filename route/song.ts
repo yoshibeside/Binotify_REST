@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { AsyncRoute, AsyncMiddleware } from "../lib/asyncWrapper";
 import authenticateMiddleware from "../middleware/auth";
-import Song from "../controller/song";
+import SongController from "../controller/song";
 
 // User
 const UserRouter = Router();
@@ -14,28 +14,28 @@ const SongRouter = Router();
 SongRouter.post(
   "/create",
   AsyncRoute(async (req: any, res: any) => {
-    await new Song(req, res).create();
+    await SongController.createSong(req, res);
   })
 );
 
 SongRouter.get(
   "/read",
   AsyncRoute(async (req: any, res: any) => {
-    await new Song(req, res).readMany();
+    await SongController.readMany(req, res);
   })
 );
 
 SongRouter.patch(
   "/update/:songId",
   AsyncRoute(async (req: any, res: any) => {
-    await new Song(req, res).update(Number(req.params.songId));
+    await SongController.updateSong(req, res);
   })
 );
 
 SongRouter.delete(
   "/delete/:songId",
   AsyncRoute(async (req: any, res: any) => {
-    await new Song(req, res).delete(Number(req.params.songId));
+    await SongController.deleteSong(req, res);
   })
 );
 

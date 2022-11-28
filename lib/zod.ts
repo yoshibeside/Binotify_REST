@@ -1,18 +1,31 @@
 import { z } from "zod";
 
-const genericConstraintForString = z.string().min(8);
+const genericString = z.string().min(8);
 
-// registration schema
-const regisScheme = z.object({
-  username: genericConstraintForString,
+// Auth Schema
+const registerSchema = z.object({
+  username: genericString,
   name: z.string().min(4),
   email: z.string().email(),
-  password: genericConstraintForString,
+  password: genericString,
+});
+const loginSchema = z.object({
+  username: genericString,
+  password: genericString,
 });
 
-const songScheme = z.object({
-  judul: z.string().min(1),
-  audiopath: z.string().min(1),
+// Song Schema
+const createSongSchema = z.object({
+  judul: genericString,
 });
 
-export default { regisScheme, songScheme };
+const updateSongSchema = z.object({
+  judul: genericString,
+});
+
+export default {
+  registerSchema,
+  loginSchema,
+  createSongSchema,
+  updateSongSchema,
+};
