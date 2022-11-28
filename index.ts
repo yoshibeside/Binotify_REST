@@ -9,7 +9,7 @@ import UserRouter from "./route/song";
 import cors from "cors";
 import ErrorHandler from "./middleware/errorHandler";
 import SubscriptionRouter from "./route/subscription";
-import PublicRouter from "./route/route";
+import PublicRouter from "./route/public";
 
 const app: Express = express();
 

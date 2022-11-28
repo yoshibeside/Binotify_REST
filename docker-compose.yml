@@ -8,7 +8,7 @@ services:
 
     environment:
       - PORT=3030
-      - DATABASE_URL=mysql://root:root@binotify-rest-db:3306/binotify
+      - DATABASE_URL=mysql://root:root@binotify-rest-db:3306/rest
       - SUBSCRIPTION_SERVICE_URL=http://binotify-soap:3003/ws/subscription
       - SUBSCRIPTION_SERVICE_API_KEY=123
   binotify-rest-db:
@@ -16,7 +16,7 @@ services:
     ports:
       - "3308:3306"
     volumes:
-      - ./database:/var/lib/mysql
+      - ./database/data:/var/lib/mysql
     environment:
       - MYSQL_ROOT_PASSWORD=root
       - MYSQL_DATABASE=rest
