@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { AsyncRoute } from "../lib/asyncWrapper";
 import ArtistController from "../controller/artist";
+import SongController from "../controller/song";
 
 const PublicRouter = Router();
 
@@ -12,9 +13,9 @@ PublicRouter.get(
 );
 
 PublicRouter.get(
-  "/penyanyi/subscriber/:subscriber_id",
+  "/song",
   AsyncRoute(async (req: any, res: any) => {
-    await ArtistController.getSubscribedArtist(req, res);
+    await SongController.getSubscribedSong(req, res);
   })
 );
 

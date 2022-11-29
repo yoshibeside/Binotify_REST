@@ -4,14 +4,10 @@ export type Session = {
 };
 
 export type SongsSubscribedRes = {
-  subscription: SongSubscribed[];
+  subscription: Subscription[];
 };
-export type SongSubscribed = {
+export type Subscription = {
   creator_id: number;
   subscriber_id: number;
   status: string;
-};
-
-export type Penyanyi = {
-  penyanyiId: number;
 };

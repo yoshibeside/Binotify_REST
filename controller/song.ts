@@ -3,6 +3,8 @@ import { Request, Response } from "express";
 import Err from "../types/errorMessage";
 import prisma from "../service/prisma";
 import { User } from "@prisma/client";
+import soap from "../service/binotify-soap";
+import { SongsSubscribedRes, Subscription } from "../types/request";
 
 async function createSong(
   req: Request<{}, {}, any>,
@@ -101,9 +103,52 @@ async function deleteSong(req: Request<{}, {}, any>, res: Response) {
   });
 }
 
+async function getSubscribedSong(
+  req: Request<{}, {}, any, { subscriber_id: number }>,
+  res: Response
+) {
+  const { subscriber_id } = req.query;
+  const validation: SongsSubscribedRes =
+    await soap.getSubscriptionBySubscriberId(subscriber_id);
+
+  const result = await prisma.song
+    .findMany({
+      where: {
+        penyanyiId: {
+          in: validation.subscription.map(
+            (sub: Subscription) => sub.creator_id
+          ),
+        },
+      },
+      include: {
+        penyanyi: {
+          select: {
+            name: true,
+          },
+        },
+      },
+    })
+    .then((songs) => {
+      return songs.map((song) => {
+        return {
+          ...song,
+          penyanyi: song.penyanyi.name,
+        };
+      });
+    });
+  res.json({
+    isError: false,
+    message: "Get Songs List Success",
+    data: {
+      songs: result,
+    },
+  });
+}
+
 export default {
   createSong,
   updateSong,
   readMany,
   deleteSong,
+  getSubscribedSong,
 };
