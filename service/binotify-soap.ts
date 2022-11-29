@@ -50,4 +50,25 @@ async function rejectSubscription(creator_id: number, subscriber_id: number) {
   return result[0];
 }
 
-export default { getSubscriptions, acceptSubscription, rejectSubscription };
+async function getSubscriptionBySubscriberId(subscriber_id: number) {
+  const client = await createClientAsync(SUBSCRIPTIONS_URL + "?wsdl");
+
+  const result = await client.getSubscriptionBySubscriberIdAsync(
+    {
+      subscriber_id,
+    },
+    {
+      headers: {
+        Authorization: "Bearer " + API_KEY,
+      },
+    }
+  );
+  return result[0];
+}
+
+export default {
+  getSubscriptions,
+  acceptSubscription,
+  rejectSubscription,
+  getSubscriptionBySubscriberId,
+};

@@ -36,8 +36,21 @@ async function rejectSubscription(req: Request<{}, any, any>, res: Response) {
   });
 }
 
+async function getSubscriptionById(req: Request<{}, any, any>, res: Response) {
+  const { subscriber_id } = req.params as {
+    subscriber_id: number;
+  };
+  const data = await soap.getSubscriptionBySubscriberId(subscriber_id);
+  res.json({
+    isError: false,
+    message: "Artists Subscriptions Returned Success",
+    data,
+  });
+}
+
 export default {
   getSubscriptions,
   acceptSubscription,
   rejectSubscription,
+  getSubscriptionById,
 };

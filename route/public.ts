@@ -7,7 +7,14 @@ const PublicRouter = Router();
 PublicRouter.get(
   "/penyanyi",
   AsyncRoute(async (req: any, res: any) => {
-    await ArtistController.getPenyanyi(req, res);
+    await ArtistController.getArtists(req, res);
+  })
+);
+
+PublicRouter.get(
+  "/penyanyi/subscriber/:subscriber_id",
+  AsyncRoute(async (req: any, res: any) => {
+    await ArtistController.getSubscribedArtist(req, res);
   })
 );
 
