@@ -5,6 +5,8 @@ import prisma from "../service/prisma";
 import { User } from "@prisma/client";
 import soap from "../service/binotify-soap";
 import { SongsSubscribedRes, Subscription } from "../types/request";
+import path from "path";
+import fs from "fs";
 
 async function createSong(
   req: Request<{}, {}, any>,
@@ -15,7 +17,14 @@ async function createSong(
 
   const user: User = res.locals.user;
 
-  const audioPath = "stub"; //TODO: upload ke tempat lain gtw
+  const audioFile: Express.Multer.File = req.file!;
+
+  if (!audioFile) {
+    throw new Err.BadRequestError("File is required");
+  }
+
+  // upload file
+  let audioPath = "";
 
   const song = await prisma.song.create({
     data: {
@@ -25,10 +34,29 @@ async function createSong(
     },
   });
 
+  audioPath = path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
+
+  fs.writeFileSync(audioPath, audioFile.buffer);
+  // const stream = fs.createReadStream(
+  //   path.dirname(__dirname) + `/public/songs/14.mp3`
+  // );
+  // getAudioDurationInSeconds(stream).then((duration) => {
+  //   console.log(duration);
+  // });
+
+  const updatedSong = await prisma.song.update({
+    where: {
+      songId: song.songId,
+    },
+    data: {
+      audioPath,
+    },
+  });
+
   res.json({
     isError: false,
     message: "Song Created",
-    data: song,
+    data: updatedSong,
   });
 }
 
@@ -50,6 +78,13 @@ async function readMany(_: Request<{}, {}, any>, res: Response): Promise<void> {
 
 async function updateSong(req: Request<{}, {}, any>, res: Response) {
   const { songId } = req.params as { songId: string };
+
+  const audioFile: Express.Multer.File = req.file!;
+
+  if (!audioFile) {
+    throw new Err.BadRequestError("File is required");
+  }
+
   const song = await prisma.song.findUnique({
     where: {
       songId: parseInt(songId),
@@ -60,9 +95,19 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
   }
 
   const { judul } = Zod.updateSongSchema.parse(req.body);
-  const audioPath = "stub"; // TODO: implement stub
 
-  const newSong = await prisma.song.update({
+  // deleting audio
+  const audioPath =
+    path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
+  fs.unlink(audioPath, (err) => {
+    if (err) {
+      throw new Err.BadRequestError("Unable to update your song");
+    }
+  });
+  // updating audio
+  fs.writeFileSync(audioPath, audioFile.buffer);
+
+  const updatedSong = await prisma.song.update({
     where: {
       songId: parseInt(songId),
     },
@@ -75,7 +120,7 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
   res.json({
     isError: false,
     message: "Songs updated",
-    data: newSong,
+    data: updatedSong,
   });
 }
 
@@ -89,6 +134,15 @@ async function deleteSong(req: Request<{}, {}, any>, res: Response) {
   if (!song) {
     throw new Err.BadRequestError(`Song with id ${songId} not found`);
   }
+
+  const audioPath =
+    path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
+
+  fs.unlink(audioPath, (err) => {
+    if (err) {
+      throw new Err.BadRequestError("Unable to delete your song");
+    }
+  });
 
   const deletedSong = await prisma.song.delete({
     where: {

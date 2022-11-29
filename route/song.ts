@@ -2,6 +2,7 @@ import { Router } from "express";
 import { AsyncRoute, AsyncMiddleware } from "../lib/asyncWrapper";
 import authenticateMiddleware from "../middleware/auth";
 import SongController from "../controller/song";
+import upload from "../middleware/multer";
 
 // User
 const UserRouter = Router();
@@ -13,6 +14,7 @@ const SongRouter = Router();
 
 SongRouter.post(
   "/create",
+  upload.single("audio"),
   AsyncRoute(async (req: any, res: any) => {
     await SongController.createSong(req, res);
   })
@@ -27,6 +29,7 @@ SongRouter.get(
 
 SongRouter.patch(
   "/update/:songId",
+  upload.single("audio"),
   AsyncRoute(async (req: any, res: any) => {
     await SongController.updateSong(req, res);
   })
