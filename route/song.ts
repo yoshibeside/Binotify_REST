@@ -39,6 +39,6 @@ SongRouter.delete(
   })
 );
 
-UserRouter.use(SongRouter);
+UserRouter.use("/song", SongRouter);
 
 export default UserRouter;
