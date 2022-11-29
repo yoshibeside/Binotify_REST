@@ -23,5 +23,5 @@ model Song {
   penyanyiId  Int    
   penyanyi    User      @relation(fields: [penyanyiId], references: [userId])
   audioPath   String    @db.VarChar(256)
-  duration    Int
+  duration    Int       @default(0)
 }
