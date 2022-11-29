@@ -60,10 +60,12 @@ async function login(req: Request<{}, {}, any>, res: Response) {
       isError: false,
       message: "Login Success",
       data: {
-        userId: user.userId,
-        username: user.username,
-        name: user.name,
-        isAdmin: user.name,
+        user: {
+          userId: user.userId,
+          username: user.username,
+          name: user.name,
+          isAdmin: user.isAdmin,
+        },
         token: token,
       },
     });
