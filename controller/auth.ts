@@ -59,7 +59,13 @@ async function login(req: Request<{}, {}, any>, res: Response) {
     res.json({
       isError: false,
       message: "Login Success",
-      data: { id: user.userId, token: token },
+      data: {
+        userId: user.userId,
+        username: user.username,
+        name: user.name,
+        isAdmin: user.name,
+        token: token,
+      },
     });
   }
 }
