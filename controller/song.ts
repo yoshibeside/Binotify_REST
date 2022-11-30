@@ -96,15 +96,9 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
 
   const { judul } = Zod.updateSongSchema.parse(req.body);
 
-  // deleting audio
+  // updating audio
   const audioPath =
     path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
-  fs.unlink(audioPath, (err) => {
-    if (err) {
-      throw new Err.BadRequestError("Unable to update your song");
-    }
-  });
-  // updating audio
   fs.writeFileSync(audioPath, audioFile.buffer);
 
   const updatedSong = await prisma.song.update({
