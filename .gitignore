@@ -4,4 +4,6 @@ node_modules
 
 dist/
 
-database/data
+database
+
+public/songs/*.mp3

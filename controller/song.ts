@@ -5,7 +5,6 @@ import prisma from "../service/prisma";
 import { User } from "@prisma/client";
 import soap from "../service/binotify-soap";
 import { SongsSubscribedRes, Subscription } from "../types/request";
-import path from "path";
 import fs from "fs";
 
 async function createSong(
@@ -34,22 +33,16 @@ async function createSong(
     },
   });
 
-  audioPath = path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
+  audioPath = `public/songs/${song.songId}.mp3`;
 
   fs.writeFileSync(audioPath, audioFile.buffer);
-  // const stream = fs.createReadStream(
-  //   path.dirname(__dirname) + `/public/songs/14.mp3`
-  // );
-  // getAudioDurationInSeconds(stream).then((duration) => {
-  //   console.log(duration);
-  // });
 
   const updatedSong = await prisma.song.update({
     where: {
       songId: song.songId,
     },
     data: {
-      audioPath,
+      audioPath: "/songs/" + song.songId + ".mp3",
     },
   });
 
@@ -97,8 +90,7 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
   const { judul } = Zod.updateSongSchema.parse(req.body);
 
   // updating audio
-  const audioPath =
-    path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
+  const audioPath = `public/songs/${song.songId}.mp3`;
   fs.writeFileSync(audioPath, audioFile.buffer);
 
   const updatedSong = await prisma.song.update({
@@ -107,7 +99,7 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
     },
     data: {
       judul,
-      audioPath,
+      audioPath: "/songs/" + song.songId + ".mp3",
     },
   });
 
@@ -129,14 +121,17 @@ async function deleteSong(req: Request<{}, {}, any>, res: Response) {
     throw new Err.BadRequestError(`Song with id ${songId} not found`);
   }
 
-  const audioPath =
-    path.dirname(__dirname) + `/public/songs/${song.songId}.mp3`;
+  const audioPath = `public/songs/${song.songId}.mp3`;
 
-  fs.unlink(audioPath, (err) => {
-    if (err) {
-      throw new Err.BadRequestError("Unable to delete your song");
-    }
-  });
+  if (fs.existsSync(audioPath)) {
+    fs.unlink(audioPath, (err) => {
+      if (err) {
+        throw new Err.BadRequestError("Unable to delete your song");
+      }
+    });
+  } else {
+    throw new Err.BadRequestError("Song not found");
+  }
 
   const deletedSong = await prisma.song.delete({
     where: {
