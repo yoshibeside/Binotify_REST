@@ -8,7 +8,6 @@ import AdminRouter from "./route/admin";
 import UserRouter from "./route/song";
 import cors from "cors";
 import ErrorHandler from "./middleware/errorHandler";
-import SubscriptionRouter from "./route/subscription";
 import PublicRouter from "./route/public";
 
 const app: Express = express();
@@ -16,7 +15,6 @@ const app: Express = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/subscription", SubscriptionRouter);
 app.use(AuthRouter);
 app.use("/admin", AdminRouter);
 app.use("/premium", UserRouter);
