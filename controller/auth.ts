@@ -46,7 +46,6 @@ async function register(
       .then((data) => {
         if (process.env.REDIS_DATA_KEY) {
           cache.set(process.env.REDIS_DATA_KEY, JSON.stringify(data));
-          console.log(JSON.stringify(data));
           cache.quit();
         }
       });

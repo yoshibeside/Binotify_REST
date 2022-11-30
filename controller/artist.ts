@@ -14,7 +14,7 @@ async function getArtists(_: Request<{}, {}, any>, res: Response) {
           res.json({
             isError: false,
             message: "List of Artists Successfully Retrieved",
-            data: JSON.parse(result),
+            data: { artists: JSON.parse(result) },
           });
         } else {
           throw new Err.BadRequestError("Artists not found");
