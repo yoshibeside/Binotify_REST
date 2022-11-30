@@ -11,3 +11,7 @@ export type Subscription = {
   subscriber_id: number;
   status: string;
 };
+
+export type ArtistByID = {
+  userId: number;
+};
