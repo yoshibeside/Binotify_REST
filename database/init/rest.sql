@@ -27,7 +27,6 @@ CREATE TABLE `Song` (
   `judul` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
   `penyanyiId` int(11) NOT NULL,
   `audioPath` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `duration` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`songId`),
   KEY `Song_penyanyiId_fkey` (`penyanyiId`),
   CONSTRAINT `Song_penyanyiId_fkey` FOREIGN KEY (`penyanyiId`) REFERENCES `User` (`userId`) ON UPDATE CASCADE
@@ -81,4 +80,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-11-29  9:48:42
+-- Dump completed on 2022-12-01  5:33:40
