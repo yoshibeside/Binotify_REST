@@ -74,10 +74,6 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
 
   const audioFile: Express.Multer.File = req.file!;
 
-  if (!audioFile) {
-    throw new Err.BadRequestError("File is required");
-  }
-
   const song = await prisma.song.findUnique({
     where: {
       songId: parseInt(songId),
@@ -89,18 +85,21 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
 
   const { judul } = Zod.updateSongSchema.parse(req.body);
 
-  // updating audio
-  const audioPath = `public/songs/${song.songId}.mp3`;
-  fs.writeFileSync(audioPath, audioFile.buffer);
+  const diff: any = {
+    judul,
+  };
+  if (audioFile) {
+    // updating audio
+    const audioPath = `public/songs/${song.songId}.mp3`;
+    fs.writeFileSync(audioPath, audioFile.buffer);
+    diff["audioPath"] = "/songs/" + song.songId + ".mp3";
+  }
 
   const updatedSong = await prisma.song.update({
     where: {
       songId: parseInt(songId),
     },
-    data: {
-      judul,
-      audioPath: "/songs/" + song.songId + ".mp3",
-    },
+    data: diff,
   });
 
   res.json({
@@ -129,8 +128,6 @@ async function deleteSong(req: Request<{}, {}, any>, res: Response) {
         throw new Err.BadRequestError("Unable to delete your song");
       }
     });
-  } else {
-    throw new Err.BadRequestError("Song not found");
   }
 
   const deletedSong = await prisma.song.delete({
