@@ -42,6 +42,18 @@ async function getArtists(_: Request<{}, {}, any>, res: Response) {
   });
 }
 
+const getAdminEmail = async (_: Request, res: Response) => {
+  const admin = await prisma.user.findFirst({
+    where: { isAdmin: true },
+  });
+  if (!admin) {
+    res.send("binotify@binotify.com");
+    return;
+  }
+  res.send(admin.email);
+};
+
 export default {
   getArtists,
+  getAdminEmail,
 };

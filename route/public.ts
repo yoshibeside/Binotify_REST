@@ -19,4 +19,11 @@ PublicRouter.get(
   })
 );
 
+PublicRouter.get(
+  "/admin/email",
+  AsyncRoute(async (req: any, res: any) => {
+    await ArtistController.getAdminEmail(req, res);
+  })
+);
+
 export default PublicRouter;
