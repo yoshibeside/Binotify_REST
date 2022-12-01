@@ -12,11 +12,13 @@ const ErrorHandler: ErrorRequestHandler = (
   }
   if (err instanceof ZodError) {
     res.status(400).json({
+      isError: true,
       message: err.errors
         .map((err: ZodIssue) => {
           return `${err.path} is ${err.message}`;
         })
         .join(", "),
+      data: null,
     });
   } else if (err.httpCode) {
     res.status(err.httpCode).json({
