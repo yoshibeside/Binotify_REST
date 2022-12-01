@@ -4,7 +4,7 @@ import CryptoJS from "crypto-js";
 import JWTLib from "../lib/jwt";
 import Err from "../types/errorMessage";
 import prisma from "../service/prisma";
-import { redisService } from "../service/redis";
+import redisService from "../service/redis";
 
 async function register(
   req: Request<{}, {}, any>,
@@ -32,23 +32,10 @@ async function register(
     },
   });
 
-  // cache singers
-  const cache = redisService();
-  if (cache) {
-    cache.on("connect", () => {
-      console.log("Redis client connected");
-    });
-    await prisma.user
-      .findMany({
-        where: { isAdmin: false },
-        select: { userId: true, name: true },
-      })
-      .then((data) => {
-        if (process.env.REDIS_DATA_KEY) {
-          cache.set(process.env.REDIS_DATA_KEY, JSON.stringify(data));
-          cache.quit();
-        }
-      });
+  // check if key exists
+  const result = await redisService.get("getArtists");
+  if (result) {
+    redisService.del("getArtists");
   }
 
   res.json({
