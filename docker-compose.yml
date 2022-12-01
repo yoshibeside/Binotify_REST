@@ -10,13 +10,8 @@ services:
     volumes:
       - ./public/songs:/app/public/songs
 
-    environment:
-      - PORT=3030
-      - DATABASE_URL=mysql://root:root@binotify-rest-db:3306/rest
-      - SUBSCRIPTION_SERVICE_URL=http://binotify-soap:3003/ws/subscription
-      - SUBSCRIPTION_SERVICE_API_KEY=123
-      - REDIS_PASSWORD=REDACTED_SECRET
-      - REDIS_URL=redis://binotify-rest-cache:6379
+    env_file:
+      - .env-rest
 
   binotify-rest-db:
     image: mysql:5.7
@@ -25,13 +20,12 @@ services:
     volumes:
       - ./database/data:/var/lib/mysql
       - ./database/init:/docker-entrypoint-initdb.d
-    environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=rest
+    env_file:
+      - .env-rest-db
 
   binotify-rest-cache:
     image: bitnami/redis:latest
     ports:
       - "6379:6379"
-    environment:
-      - REDIS_PASSWORD=REDACTED_SECRET
+    env_file:
+      - .env-rest-cache
