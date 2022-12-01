@@ -5,6 +5,7 @@ services:
       - "3030:3030"
     depends_on:
       - binotify-rest-db
+      - binotify-rest-cache
 
     volumes:
       - ./public/songs:/app/public/songs
@@ -14,8 +15,9 @@ services:
       - DATABASE_URL=mysql://root:root@binotify-rest-db:3306/rest
       - SUBSCRIPTION_SERVICE_URL=http://binotify-soap:3003/ws/subscription
       - SUBSCRIPTION_SERVICE_API_KEY=123
-      - REDIS_PASSWORD = REDACTED_SECRET
-      
+      - REDIS_PASSWORD=REDACTED_SECRET
+      - REDIS_URL=redis://binotify-rest-cache:6379
+
   binotify-rest-db:
     image: mysql:5.7
     ports:
@@ -27,7 +29,7 @@ services:
       - MYSQL_ROOT_PASSWORD=root
       - MYSQL_DATABASE=rest
 
-  redis:
+  binotify-rest-cache:
     image: bitnami/redis:latest
     ports:
       - "6379:6379"
