@@ -79,7 +79,22 @@ async function login(req: Request<{}, {}, any>, res: Response) {
   }
 }
 
+async function self(_: Request<{}, {}, any>, res: Response) {
+  const user = res.locals.user;
+  res.json({
+    isError: false,
+    message: "Get User Success",
+    data: {
+      userId: user.userId,
+      username: user.username,
+      name: user.name,
+      isAdmin: user.isAdmin,
+    },
+  });
+}
+
 export default {
   register,
   login,
+  self,
 };
