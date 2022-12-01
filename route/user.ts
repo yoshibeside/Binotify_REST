@@ -1,5 +1,5 @@
 import Auth from "../controller/auth";
-import { AsyncRoute } from "../lib/asyncWrapper";
+import { AsyncMiddleware, AsyncRoute } from "../lib/asyncWrapper";
 import { Router } from "express";
 import authenticateMiddleware from "../middleware/auth";
 
@@ -20,7 +20,7 @@ AuthRouter.post(
 );
 
 const ProtectedAuthRouter = Router();
-ProtectedAuthRouter.use(authenticateMiddleware(false));
+ProtectedAuthRouter.use(AsyncMiddleware(authenticateMiddleware(false)));
 
 ProtectedAuthRouter.get(
   "/self",
@@ -28,5 +28,7 @@ ProtectedAuthRouter.get(
     await Auth.self(req, res);
   })
 );
+
+AuthRouter.use(ProtectedAuthRouter);
 
 export default AuthRouter;
