@@ -6,7 +6,6 @@ declare global {
       SUBSCRIPTION_SERVICE_URL: string;
       SUBSCRIPTION_SERVICE_API_KEY: string;
       REDIS_PASSWORD: string;
-      REDIS_DATA_KEY: string;
     }
   }
 }

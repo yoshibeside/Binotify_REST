@@ -15,7 +15,6 @@ services:
       - SUBSCRIPTION_SERVICE_URL=http://binotify-soap:3003/ws/subscription
       - SUBSCRIPTION_SERVICE_API_KEY=123
       - REDIS_PASSWORD = REDACTED_SECRET
-      - REDIS_DATA_KEY = artists
       
   binotify-rest-db:
     image: mysql:5.7
