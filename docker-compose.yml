@@ -6,6 +6,9 @@ services:
     depends_on:
       - binotify-rest-db
 
+    volumes:
+      - ./public/songs:/app/public/songs
+
     environment:
       - PORT=3030
       - DATABASE_URL=mysql://root:root@binotify-rest-db:3306/rest

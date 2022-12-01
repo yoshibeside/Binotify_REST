@@ -19,7 +19,15 @@ app.use(AuthRouter);
 app.use("/admin", AdminRouter);
 app.use("/premium", UserRouter);
 app.use("/public", PublicRouter);
-app.use("/songs", express.static("public/songs"));
+app.use(
+  "/songs",
+  express.static("public/songs", {
+    etag: false,
+  }),
+  function (_, res) {
+    res.setHeader("Cache-Control", "max-age=0,must-revalidate");
+  }
+);
 app.use(ErrorHandler);
 
 const port = process.env.PORT;

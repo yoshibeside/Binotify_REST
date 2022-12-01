@@ -16,7 +16,7 @@ async function createSong(
 
   const user: User = res.locals.user;
 
-  const audioFile: Express.Multer.File = req.file!;
+  const audioFile: Express.Multer.File | undefined = req.file;
 
   if (!audioFile) {
     throw new Err.BadRequestError("File is required");
@@ -72,7 +72,7 @@ async function readMany(_: Request<{}, {}, any>, res: Response): Promise<void> {
 async function updateSong(req: Request<{}, {}, any>, res: Response) {
   const { songId } = req.params as { songId: string };
 
-  const audioFile: Express.Multer.File = req.file!;
+  const audioFile: Express.Multer.File | undefined = req.file;
 
   const song = await prisma.song.findUnique({
     where: {
@@ -91,6 +91,9 @@ async function updateSong(req: Request<{}, {}, any>, res: Response) {
   if (audioFile) {
     // updating audio
     const audioPath = `public/songs/${song.songId}.mp3`;
+    if (fs.existsSync(audioPath)) {
+      fs.unlinkSync(audioPath);
+    }
     fs.writeFileSync(audioPath, audioFile.buffer);
     diff["audioPath"] = "/songs/" + song.songId + ".mp3";
   }
