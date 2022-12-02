@@ -1,5 +1,12 @@
 # Binotify REST
 
+## Related Projects
+
+- [Binotify Soap](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-soap)
+- [Binotify App](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-app)
+- [Binotify Premium App](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-premium-app)
+- [Binotify Config](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-config)
+
 ## Deskripsi Web Service
 
 Repository ini menyediakan service yang mengimplementasikan rest untuk Binotify Premium dan Binotify App. Service ini menggunakan pola request-response dalam berinteraksi yang memanfaatkan protokol HTTP.
