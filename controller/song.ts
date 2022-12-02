@@ -154,13 +154,18 @@ async function getSubscribedSong(
   const validation: SongsSubscribedRes =
     await soap.getSubscriptionBySubscriberId(subscriber_id);
 
+  // only filter accepted status
+  const accepted: SongsSubscribedRes = {
+    subscription: validation.subscription.filter((sub: Subscription) => {
+      return sub.status == "ACCEPTED";
+    }),
+  };
+
   const result = await prisma.song
     .findMany({
       where: {
         penyanyiId: {
-          in: validation.subscription.map(
-            (sub: Subscription) => sub.creator_id
-          ),
+          in: accepted.subscription.map((sub: Subscription) => sub.creator_id),
         },
       },
       include: {
