@@ -2,10 +2,7 @@
 
 ## Related Projects
 
-- [Binotify Soap](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-soap)
-- [Binotify App](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-app)
-- [Binotify Premium App](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-premium-app)
-- [Binotify Config](https://gitlab.informatika.org/if3110-2022-k01-02-44/binotify-config)
+Part of the Binotify system, together with Binotify App (PHP), Binotify Premium App (React), Binotify SOAP (Java) and Binotify Config (Docker Compose).
 
 ## Deskripsi Web Service
 
@@ -51,12 +48,10 @@ Repository ini menyediakan service yang mengimplementasikan rest untuk Binotify 
 
 <br>
 
-## Pembagian Tugas
+## Contributions
 
-- Backend Binotify Premium Database: 13520005 13520062
-- Backend Binotify Premium Fungsi Create, Update, Delete Song: 13520062 13520097
-- Backend Binotify Premium Fungsi Authentikasi: 13520097
-- Backend Binotify Premium Fungsi Request Subscription: 13520062 13520097
-- Backend Binotify App Fungsi get Artists (cache) : 13520062 13520097
-- Backend Binotify App Fungsi get Subscribed Songs : 13520062 13520097
-- SOAP Fungsi get email admin: 13520062
+| Name | Student ID | Contributions |
+| --- | --- | --- |
+| Angelica Winasta Sinisuka | 13520097 | Authentication (login/register, JWT, auth middleware); create/update/delete premium songs; subscription requests; artist list with Redis caching; subscribed-songs endpoint; input validation (Zod) and error handling |
+| Rifqi Naufal Abdjul | 13520062 | Project setup; Docker setup (database init, Redis, environment); create/update/delete premium songs; subscription API integration with the SOAP service; admin email route; self-authorization with tokens; subscribed-songs endpoint; artist list with Redis caching; refactoring of routes, controllers and middleware |
+| Christine Hutabarat | 13520005 | Database setup with Prisma |

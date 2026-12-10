@@ -5,7 +5,7 @@ class JWTLib {
   whenExpired: string;
 
   constructor() {
-    this.secret = "REDACTED_SECRET";
+    this.secret = process.env.JWT_SECRET;
     this.whenExpired = "1h";
   }
 

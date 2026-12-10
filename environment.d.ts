@@ -7,6 +7,7 @@ declare global {
       SUBSCRIPTION_SERVICE_API_KEY: string;
       REDIS_PASSWORD: string;
       REDIS_URL: string;
+      JWT_SECRET: string;
     }
   }
 }
